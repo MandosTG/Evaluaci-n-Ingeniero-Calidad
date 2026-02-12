@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación Ingeniero de Calidad</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .question-card { transition: all 0.3s ease; }
+    .question-card:hover { transform: translateY(-2px); }
+    .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+    .fade-in { animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-dot { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    textarea:focus { outline: none; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .section-badge { backdrop-filter: blur(8px); }
+    .case-card { border-left: 4px solid #2563eb; }
+    .case-question { background: #f0f9ff; border-left: 3px solid #0ea5e9; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-50">
+  <div id="app" class="h-full overflow-auto"><!-- Login Screen -->
+   <div id="loginScreen" class="min-h-full flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+     <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-200">
+      <div class="text-center mb-8">
+       <div class="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+       </div>
+       <h1 id="mainTitle" class="text-2xl font-bold text-slate-800 mb-2">Evaluación Integral</h1>
+       <p class="text-slate-500">Ingeniero de Calidad</p>
+      </div>
+      <div class="space-y-4">
+       <div><label class="block text-sm font-medium text-slate-700 mb-2">Nombre del Candidato</label> <input type="text" id="candidateName" placeholder="Ingrese su nombre completo" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all">
+       </div>
+       <div><label class="block text-sm font-medium text-slate-700 mb-2">Contraseña de Acceso</label>
+        <div class="relative"><input type="password" id="passwordInput" placeholder="Ingrese la contraseña" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all pr-12"> <button onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg></button>
+        </div>
+       </div>
+       <div id="errorMsg" class="hidden text-red-500 text-sm text-center py-2 bg-red-50 rounded-lg">
+        Contraseña incorrecta. Intente nuevamente.
+       </div><button onclick="attemptLogin()" class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg shadow-blue-200"> Iniciar Evaluación </button>
+      </div>
+      <div class="mt-6 pt-6 border-t border-slate-200">
+       <div class="flex items-center justify-center gap-2 text-sm text-slate-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg><span>Acceso protegido</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Assessment Screen -->
+   <div id="assessmentScreen" class="hidden min-h-full"><!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+     <div class="max-w-4xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 rounded-xl flex items-center justify-center">
+         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+         </svg>
+        </div>
+        <div>
+         <h1 id="headerTitle" class="font-bold text-slate-800">Evaluación de Calidad</h1>
+         <p id="candidateDisplay" class="text-sm text-slate-500"></p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4">
+        <div class="text-right">
+         <p class="text-xs text-slate-500">Progreso</p>
+         <p id="progressText" class="font-semibold text-slate-700">0/56</p>
+        </div>
+        <div class="relative w-12 h-12">
+         <svg class="w-12 h-12 -rotate-90"><circle cx="24" cy="24" r="20" stroke="#e2e8f0" stroke-width="4" fill="none" /> <circle id="progressRing" cx="24" cy="24" r="20" stroke="#2563eb" stroke-width="4" fill="none" stroke-dasharray="125.6" stroke-dashoffset="125.6" class="progress-ring" />
+         </svg><span id="progressPercent" class="absolute inset-0 flex items-center justify-center text-xs font-bold text-blue-600">0%</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </header><!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 py-6"><!-- Section Header -->
+     <div id="sectionHeader" class="mb-6 fade-in">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium section-badge"><span class="w-2 h-2 bg-blue-500 rounded-full pulse-dot"></span> <span id="sectionTitle">Sección 1</span>
+      </div>
+     </div><!-- Question Card -->
+     <div id="questionCard" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 mb-6 question-card fade-in">
+      <div class="flex items-start gap-4 mb-4"><span id="questionNumber" class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-xl flex items-center justify-center font-bold text-lg">1</span>
+       <p id="questionText" class="text-lg text-slate-800 leading-relaxed pt-1"></p>
+      </div>
+      <div class="ml-14"><textarea id="answerInput" rows="5" placeholder="Escriba su respuesta aquí..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-500 transition-all resize-none text-slate-700"></textarea>
+       <div class="flex items-center justify-between mt-3"><span id="charCount" class="text-sm text-slate-400">0 caracteres</span> <span id="savedIndicator" class="hidden text-sm text-green-600 flex items-center gap-1">
+         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg> Guardado </span>
+       </div>
+      </div>
+     </div><!-- Case Study Card (Hidden by default) -->
+     <div id="caseStudyCard" class="hidden bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl shadow-lg border-2 border-orange-200 p-6 mb-6 case-card fade-in">
+      <div class="flex items-start gap-3 mb-4">
+       <div class="w-10 h-10 bg-orange-500 text-white rounded-xl flex items-center justify-center font-bold flex-shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+        </svg>
+       </div>
+       <div>
+        <h3 id="caseStudyTitle" class="font-bold text-lg text-orange-900">Caso Práctico</h3>
+        <p id="caseStudyContext" class="text-sm text-orange-800 mt-1"></p>
+       </div>
+      </div>
+      <div id="caseStudyContent" class="ml-14 space-y-4 text-slate-700"></div>
+     </div><!-- Navigation -->
+     <div class="flex items-center justify-between gap-4"><button id="prevBtn" onclick="previousQuestion()" class="nav-btn flex items-center gap-2 px-5 py-3 bg-white border border-slate-300 rounded-xl text-slate-700 font-medium hover:bg-slate-50 transition-all disabled:hover:bg-white">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg> Anterior </button>
+      <div id="questionDots" class="hidden md:flex items-center gap-1 flex-wrap justify-center max-w-md"><!-- Question navigation dots -->
+      </div><button id="nextBtn" onclick="nextQuestion()" class="nav-btn flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-medium hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg shadow-blue-200"> Siguiente 
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></button>
+     </div><!-- Question Overview -->
+     <div class="mt-8 bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+      <h3 class="font-semibold text-slate-800 mb-4 flex items-center gap-2">
+       <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+       </svg> Vista General de Preguntas</h3>
+      <div id="questionGrid" class="grid grid-cols-10 sm:grid-cols-10 gap-2"><!-- Question overview grid -->
+      </div>
+      <div class="flex items-center gap-6 mt-4 pt-4 border-t border-slate-200 text-sm flex-wrap">
+       <div class="flex items-center gap-2"><span class="w-4 h-4 bg-green-500 rounded"></span> <span class="text-slate-600">Respondida</span>
+       </div>
+       <div class="flex items-center gap-2"><span class="w-4 h-4 bg-slate-200 rounded"></span> <span class="text-slate-600">Sin responder</span>
+       </div>
+       <div class="flex items-center gap-2"><span class="w-4 h-4 bg-blue-500 rounded ring-2 ring-blue-300"></span> <span class="text-slate-600">Actual</span>
+       </div>
+      </div>
+     </div>
+    </main><!-- Footer -->
+    <footer class="max-w-4xl mx-auto px-4 py-6">
+     <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-6 border border-emerald-200">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+       <div class="text-center sm:text-left">
+        <h3 class="font-semibold text-emerald-800">¿Listo para enviar?</h3>
+        <p class="text-sm text-emerald-600">Revise sus respuestas antes de exportar</p>
+       </div><button onclick="exportAnswers()" class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-xl font-semibold hover:from-emerald-700 hover:to-teal-700 transition-all shadow-lg shadow-emerald-200">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg> Exportar Respuestas </button>
+      </div>
+     </div>
+    </footer>
+   </div><!-- Export Success Modal -->
+   <div id="exportModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl p-8 max-w-md w-full text-center fade-in">
+     <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+     </div>
+     <h3 class="text-xl font-bold text-slate-800 mb-2">¡Exportación Exitosa!</h3>
+     <p class="text-slate-600 mb-6">Sus respuestas han sido exportadas correctamente en formato de texto.</p><button onclick="closeModal()" class="px-6 py-3 bg-slate-800 text-white rounded-xl font-medium hover:bg-slate-900 transition-all"> Cerrar </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const CORRECT_PASSWORD = 'TIF.488.Car';
+    
+    const questions = [
+      { section: 'Sección 1: Recepción, Almacenamiento y Administración de MP', questions: [
+        '¿Qué dos elementos deben compararse obligatoriamente durante la revisión documental en la recepción de Materias Primas?',
+        '¿En qué sistema informático se debe formalizar la liberación de las Materias Primas después de su inspección física y documental?',
+        'Para cumplir con el sistema PEPS, ¿qué información específica debe registrarse obligatoriamente al ingreso de insumos?',
+        '¿Qué acción debe realizarse inmediatamente después de identificar y registrar los datos de ingreso de materiales de empaque e insumos?',
+        '¿Cuál es la responsabilidad del Ingeniero de Calidad respecto al orden y limpieza en el área de almacenamiento de MP?'
+      ]},
+      { section: 'Sección 2: Control de Procesos y Áreas Productivas', questions: [
+        'Antes del inicio de operaciones, ¿qué aspectos deben verificarse para la liberación de las áreas productivas?',
+        '¿Cuál es el procedimiento a seguir tras documentar un hallazgo durante la inspección de instalaciones?',
+        'Para evitar la contaminación cruzada por alérgenos en equipos, ¿cuál es la medida de control operativa principal?',
+        '¿Qué parámetros críticos deben supervisarse durante la elaboración de producto en proceso en la sala de cocción?',
+        '¿Cómo se asegura que un producto en proceso cumple con las especificaciones de diseño del producto?',
+        '¿Qué acción debe tomar el Ingeniero de Calidad si detecta una desviación en la temperatura de la sala de proceso?',
+        '¿Qué documentos deben revisarse para solucionar hallazgos detectados en áreas productivas?'
+      ]},
+      { section: 'Sección 3: Procesos Térmicos y Esterilización', questions: [
+        '¿Cuál es el requisito indispensable respecto al agua utilizada en el proceso de esterilización en autoclave?',
+        'En la supervisión de autoclaves, ¿qué dos aspectos son críticos para asegurar la inocuidad del lote?',
+        '¿Cuál es la diferencia técnica entre un estudio de "Distribución de calor" y uno de "Penetración de calor"?',
+        '¿Qué paso sigue a la obtención de los resultados de penetración de calor por producto?',
+        '¿Qué documento técnico es el respaldo final para montar una receta de proceso térmico en la autoclave?',
+        '¿Con qué frecuencia o bajo qué condiciones se deben planificar nuevas solicitudes de estudios de procesos térmicos?'
+      ]},
+      { section: 'Sección 4: Liberación de Producto Terminado (Nacional y Exportación)', questions: [
+        '¿Qué verificación debe realizarse antes de proceder con la liberación de PT Nacional en SAP?',
+        '¿Qué documento se genera específicamente para el movimiento de producto dentro del territorio nacional?',
+        'Para clientes de exportación, ¿qué actualización legal debe realizarse anualmente?',
+        '¿Qué archivos deben revisarse para asegurar que cada lote involucrado en una exportación es seguro?',
+        '¿Para qué sirve el formulario 9540 en el proceso de exportación a USA?',
+        '¿Cuál es la función del Ingeniero de Calidad respecto a los pagos de derechos para la generación del CZE?',
+        '¿A qué partes interesadas se debe enviar la documentación completa de exportación una vez escaneada?',
+        '¿Qué información se utiliza para generar el concentrado de la factura y la lista de empaque?',
+        '¿Quién debe firmar y validar la información contenida en el Certificado Zoosanitario de Exportación (CZE)?'
+      ]},
+      { section: 'Sección 5: Prerrequisitos (Agua, Plagas, Químicos y Alérgenos)', questions: [
+        '¿Qué equipo específico de la planta de tratamiento de agua debe verificarse para asegurar el cumplimiento del control de agua potable?',
+        'Ante un hallazgo en el recorrido de control de plagas, ¿qué departamentos suelen estar involucrados en la solución?',
+        '¿Qué registros documentales deben verificarse periódicamente con el proveedor de químicos?',
+        '¿Qué se evalúa durante el recorrido físico con el proveedor de químicos respecto a las estaciones de limpieza?',
+        '¿Cómo se previene la contaminación cruzada de alérgenos desde la planeación de la producción?',
+        '¿Qué seguimiento se debe dar a los equipos que tuvieron contacto directo con alérgenos?'
+      ]},
+      { section: 'Sección 6: Microbiología y Control Ambiental', questions: [
+        '¿Qué pasos comprende la programación de análisis microbiológicos para el agua?',
+        '¿Qué actividades debe realizar el Ingeniero de Calidad para preparar las muestras de Producto Terminado antes de su envío al laboratorio?',
+        '¿Cuál es el rol del Ingeniero durante la toma de muestras de superficies por parte del laboratorio externo?',
+        '¿Cómo se determinan las áreas y superficies que deben ser muestreadas mensualmente?',
+        '¿Qué se debe hacer con los resultados microbiológicos una vez recibidos del laboratorio?'
+      ]},
+      { section: 'Sección 7: Auditorías, HACCP y Certificaciones', questions: [
+        '¿Qué elementos se evalúan durante el recorrido de revisión estructural de equipos e instalaciones?',
+        '¿Cuál es la frecuencia de verificación del Plan HACCP?',
+        'En el sistema HACCP, ¿qué diferencia de validación existe entre un PCC y un PPRo?',
+        '¿Con quién se realiza el recorrido mensual de la auditoría TIF?',
+        '¿Cuál es el procedimiento para cerrar los hallazgos derivados de la auditoría anual FSSC 22000?',
+        'Como auditor interno mensual, ¿cuál es el paso final después de generar el reporte de evaluación?',
+        '¿A quién se le entregan las respuestas a los hallazgos de la auditoría FSSC 22000 para su validación final?'
+      ]},
+      { section: 'Sección 8: Gestión Estratégica y Normativa', questions: [
+        '¿Qué información se analiza para determinar las fortalezas y debilidades en la Evaluación de Cultura de Inocuidad?',
+        'En el control de Fraude Alimentario, ¿qué tipo de documentación es el foco de la revisión?',
+        'Si la planta requiere una ampliación (layout), ¿a qué instancia se debe solicitar primero?',
+        '¿Qué autoridad debe realizar la revisión en piso para autorizar cambios en el layout o nuevas exportaciones?',
+        '¿Cuál es el objetivo de generar el reporte mensual de mermas para la Gerencia de Calidad?'
+      ]},
+      { section: 'Sección 9: Casos Prácticos', questions: [], isCaseStudy: true }
+    ];
+
+    const caseStudies = [
+      {
+        title: 'Caso 1: Daño Físico en Almacén de Materia Prima',
+        context: 'Durante el recorrido, el MVZ observa 2440 Kg de pierna de cerdo con las cajas (empaque secundario) aplastadas y rotas, con escurrimientos de materia orgánica sobre el producto. El inspector cuestiona la integridad del producto.',
+        subQuestions: [
+          '¿Cuál es tu acción inmediata con el producto?',
+          '¿Cuál es la causa raíz de este problema?',
+          '¿Qué plan de acción propones?'
+        ]
+      },
+      {
+        title: 'Caso 2: Hallazgo en Validación de PCC1 (Autoclaves)',
+        context: 'El MVZ detecta que en el plan HACCP no se considera la frecuencia para realizar las validaciones de las autoclaves SVS 199 y SVS 243. Afirma que no hay sustento técnico sobre la periodicidad de revalidación ante el desgaste o mantenimiento.',
+        subQuestions: [
+          '¿Cómo defiendes técnicamente este punto ante el auditor?',
+          '¿En qué normativa o procedimiento interno te apoyarías?'
+        ]
+      },
+      {
+        title: 'Caso 3: Cambio de estado de Producto Fresco a Congelado',
+        context: 'Se detecta el lote 400006023 etiquetado como "Producto Fresco" de origen, pero el establecimiento receptor lo congeló y reetiquetó para alargar su vida de anaquel sin un procedimiento validado por la autoridad.',
+        subQuestions: [
+          '¿Cuál es el riesgo normativo de esta práctica?',
+          '¿Qué solución definitiva propones para que esto no vuelva a ocurrir?'
+        ]
+      }
+    ];
+    
+    let flatQuestions = [];
+    let currentQuestionIndex = 0;
+    let answers = [];
+    let candidateName = '';
+    
+    const defaultConfig = {
+      main_title: 'Evaluación Integral',
+      company_name: 'Ingeniero de Calidad'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    function initializeQuestions() {
+      flatQuestions = [];
+      questions.forEach(section => {
+        if (section.isCaseStudy) {
+          caseStudies.forEach((caseStudy, idx) => {
+            caseStudy.subQuestions.forEach((q, subIdx) => {
+              flatQuestions.push({ 
+                section: section.section, 
+                question: q,
+                isCaseQuestion: true,
+                caseStudyIndex: idx,
+                subQuestionIndex: subIdx
+              });
+            });
+          });
+        } else {
+          section.questions.forEach(q => {
+            flatQuestions.push({ section: section.section, question: q, isCaseQuestion: false });
+          });
+        }
+      });
+      answers = new Array(flatQuestions.length).fill('');
+    }
+    
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>';
+      } else {
+        input.type = 'password';
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+      }
+    }
+    
+    function attemptLogin() {
+      const password = document.getElementById('passwordInput').value;
+      const name = document.getElementById('candidateName').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+      
+      if (!name) {
+        errorMsg.textContent = 'Por favor ingrese su nombre completo.';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+      
+      if (password === CORRECT_PASSWORD) {
+        candidateName = name;
+        errorMsg.classList.add('hidden');
+        document.getElementById('loginScreen').classList.add('hidden');
+        document.getElementById('assessmentScreen').classList.remove('hidden');
+        document.getElementById('candidateDisplay').textContent = candidateName;
+        initializeQuestions();
+        renderQuestion();
+        renderQuestionGrid();
+      } else {
+        errorMsg.textContent = 'Contraseña incorrecta. Intente nuevamente.';
+        errorMsg.classList.remove('hidden');
+      }
+    }
+    
+    function renderQuestion() {
+      const q = flatQuestions[currentQuestionIndex];
+      document.getElementById('sectionTitle').textContent = q.section;
+      document.getElementById('questionNumber').textContent = currentQuestionIndex + 1;
+      
+      const caseStudyCard = document.getElementById('caseStudyCard');
+      const questionCard = document.getElementById('questionCard');
+      
+      if (q.isCaseQuestion) {
+        const caseStudy = caseStudies[q.caseStudyIndex];
+        document.getElementById('caseStudyTitle').textContent = caseStudy.title;
+        document.getElementById('caseStudyContext').textContent = caseStudy.context;
+        
+        const content = document.getElementById('caseStudyContent');
+        content.innerHTML = `
+          <div class="case-question p-4 rounded-lg">
+            <p class="font-semibold text-slate-800 mb-2">Pregunta ${q.subQuestionIndex + 1}:</p>
+            <p class="text-slate-700">${q.question}</p>
+          </div>
+        `;
+        
+        caseStudyCard.classList.remove('hidden');
+        questionCard.classList.remove('hidden');
+        document.getElementById('questionText').textContent = q.question;
+      } else {
+        caseStudyCard.classList.add('hidden');
+        questionCard.classList.remove('hidden');
+        document.getElementById('questionText').textContent = q.question;
+      }
+      
+      document.getElementById('answerInput').value = answers[currentQuestionIndex];
+      document.getElementById('charCount').textContent = `${answers[currentQuestionIndex].length} caracteres`;
+      document.getElementById('savedIndicator').classList.add('hidden');
+      
+      document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+      
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentQuestionIndex === flatQuestions.length - 1) {
+        nextBtn.innerHTML = `Finalizar <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+      } else {
+        nextBtn.innerHTML = `Siguiente <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+      }
+      
+      updateProgress();
+      updateQuestionGrid();
+    }
+    
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      flatQuestions.forEach((_, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-8 h-8 rounded text-xs font-bold transition-all';
+        btn.textContent = index + 1;
+        btn.onclick = () => goToQuestion(index);
+        grid.appendChild(btn);
+      });
+      updateQuestionGrid();
+    }
+    
+    function updateQuestionGrid() {
+      const buttons = document.getElementById('questionGrid').children;
+      for (let i = 0; i < buttons.length; i++) {
+        const btn = buttons[i];
+        btn.className = 'w-8 h-8 rounded text-xs font-bold transition-all hover:scale-110';
+        if (i === currentQuestionIndex) {
+          btn.className += ' bg-blue-500 text-white ring-2 ring-blue-300';
+        } else if (answers[i].trim()) {
+          btn.className += ' bg-green-500 text-white';
+        } else {
+          btn.className += ' bg-slate-200 text-slate-600 hover:bg-slate-300';
+        }
+      }
+    }
+    
+    function updateProgress() {
+      const answered = answers.filter(a => a.trim()).length;
+      const total = flatQuestions.length;
+      const percent = Math.round((answered / total) * 100);
+      
+      document.getElementById('progressText').textContent = `${answered}/${total}`;
+      document.getElementById('progressPercent').textContent = `${percent}%`;
+      
+      const ring = document.getElementById('progressRing');
+      const circumference = 125.6;
+      const offset = circumference - (percent / 100) * circumference;
+      ring.style.strokeDashoffset = offset;
+    }
+    
+    function saveCurrentAnswer() {
+      const answer = document.getElementById('answerInput').value;
+      answers[currentQuestionIndex] = answer;
+      document.getElementById('charCount').textContent = `${answer.length} caracteres`;
+      
+      if (answer.trim()) {
+        document.getElementById('savedIndicator').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('savedIndicator').classList.add('hidden');
+        }, 2000);
+      }
+      
+      updateProgress();
+      updateQuestionGrid();
+    }
+    
+    function previousQuestion() {
+      if (currentQuestionIndex > 0) {
+        saveCurrentAnswer();
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+    
+    function nextQuestion() {
+      saveCurrentAnswer();
+      if (currentQuestionIndex < flatQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      }
+    }
+    
+    function goToQuestion(index) {
+      saveCurrentAnswer();
+      currentQuestionIndex = index;
+      renderQuestion();
+    }
+    
+    function exportAnswers() {
+      saveCurrentAnswer();
+      
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('es-MX', { 
+        year: 'numeric', month: 'long', day: 'numeric', 
+        hour: '2-digit', minute: '2-digit' 
+      });
+      
+      let content = `═══════════════════════════════════════════════════════════════\n`;
+      content += `        EVALUACIÓN INTEGRAL PARA INGENIERO DE CALIDAD\n`;
+      content += `═══════════════════════════════════════════════════════════════\n\n`;
+      content += `Candidato: ${candidateName}\n`;
+      content += `Fecha y Hora: ${dateStr}\n`;
+      content += `Total de Preguntas: ${flatQuestions.length}\n`;
+      content += `Preguntas Respondidas: ${answers.filter(a => a.trim()).length}\n\n`;
+      content += `───────────────────────────────────────────────────────────────\n\n`;
+      
+      let currentSection = '';
+      flatQuestions.forEach((q, index) => {
+        if (q.section !== currentSection) {
+          currentSection = q.section;
+          content += `\n${'═'.repeat(65)}\n`;
+          content += `${currentSection.toUpperCase()}\n`;
+          content += `${'═'.repeat(65)}\n\n`;
+        }
+        
+        if (q.isCaseQuestion) {
+          const caseStudy = caseStudies[q.caseStudyIndex];
+          content += `${caseStudy.title}\n`;
+          content += `Contexto: ${caseStudy.context}\n\n`;
+          content += `Pregunta ${q.subQuestionIndex + 1}:\n`;
+        } else {
+          content += `Pregunta ${index + 1}:\n`;
+        }
+        
+        content += `${q.question}\n\n`;
+        content += `Respuesta:\n`;
+        content += `${answers[index].trim() || '[Sin respuesta]'}\n`;
+        content += `\n${'─'.repeat(65)}\n\n`;
+      });
+      
+      content += `\n═══════════════════════════════════════════════════════════════\n`;
+      content += `                    FIN DE LA EVALUACIÓN\n`;
+      content += `═══════════════════════════════════════════════════════════════\n`;
+      
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Evaluacion_${candidateName.replace(/\s+/g, '_')}_${now.toISOString().split('T')[0]}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      
+      document.getElementById('exportModal').classList.remove('hidden');
+    }
+    
+    function closeModal() {
+      document.getElementById('exportModal').classList.add('hidden');
+    }
+    
+    function onConfigChange(cfg) {
+      const customFont = cfg.font_family || defaultConfig.font_family || 'Plus Jakarta Sans';
+      document.body.style.fontFamily = `${customFont}, sans-serif`;
+      
+      document.getElementById('mainTitle').textContent = cfg.main_title || defaultConfig.main_title;
+      document.getElementById('headerTitle').textContent = cfg.main_title || defaultConfig.main_title;
+    }
+    
+    document.getElementById('answerInput').addEventListener('input', function() {
+      document.getElementById('charCount').textContent = `${this.value.length} caracteres`;
+    });
+    
+    document.getElementById('answerInput').addEventListener('blur', saveCurrentAnswer);
+    
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') attemptLogin();
+    });
+    
+    document.getElementById('candidateName').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') document.getElementById('passwordInput').focus();
+    });
+    
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: {
+            get: () => cfg.font_family || defaultConfig.font_family,
+            set: (value) => {
+              cfg.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['main_title', cfg.main_title || defaultConfig.main_title],
+          ['company_name', cfg.company_name || defaultConfig.company_name]
+        ])
+      });
+    } else {
+      onConfigChange(config);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ccebd1034fbc84c',t:'MTc3MDkyNzEyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
